@@ -4,6 +4,16 @@
 
 实验报告 PDF 与 LaTeX 源文件单独提交，不包含在此 GitHub 仓库中。
 
+## 界面预览
+
+| 首次初始化 | 账号设置 |
+| --- | --- |
+| ![首次初始化页面](docs/evidence/01_initial_setup.png) | ![账号设置与自动计算年龄](docs/evidence/06_account_settings.png) |
+
+| 匿名公开首页 | 非作者编辑被拒绝 |
+| --- | --- |
+| ![晚风索引公开首页](docs/evidence/02_anonymous_home.png) | ![非作者访问编辑页显示 403](docs/evidence/05_other_user_forbidden_403.png) |
+
 ## 本地运行
 
 以下命令适用于 Windows PowerShell。需要 Python 3.11 或更高版本；Node.js 仅用于检查前端脚本语法。
