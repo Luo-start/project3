@@ -1,0 +1,78 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="{% block meta_description %}晚风索引，一份持续更新的中文个人写作档案。{% endblock %}">
+    <title>{% block title %}晚风索引{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+    {% block preload %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    <div class="ambient-art" aria-hidden="true"></div>
+    <canvas class="line-field" data-line-field aria-hidden="true"></canvas>
+    <div class="route-curtain" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="{% url 'blogs:home' %}" aria-label="{{ display_name|default:'晚风索引' }}首页">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-name">{{ display_name|default:"晚风索引" }}</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+                <a class="nav-link{% if request.resolver_match.url_name == 'home' %} is-current{% endif %}" href="{% url 'blogs:home' %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>首页</a>
+                {% if user.is_authenticated %}
+                    {% with current_display=account_profile.nickname|default:user.get_full_name|default:user.username %}
+                        <span class="nav-user" title="当前用户：{{ current_display }}">
+                            <span class="nav-user-initial" aria-hidden="true">{{ current_display|slice:":1" }}</span>
+                            <span class="nav-user-name">{{ current_display }}</span>
+                        </span>
+                    {% endwith %}
+                    <a class="nav-link{% if request.resolver_match.url_name == 'post_create' %} is-current{% endif %}" href="{% url 'blogs:post_create' %}" aria-label="写文章"{% if request.resolver_match.url_name == 'post_create' %} aria-current="page"{% endif %}>
+                        <span class="nav-label-full">写文章</span>
+                        <span class="nav-label-compact">写作</span>
+                    </a>
+                    <a class="nav-link{% if request.resolver_match.url_name == 'account_settings' %} is-current{% endif %}" href="{% url 'blogs:account_settings' %}" aria-label="账号设置"{% if request.resolver_match.url_name == 'account_settings' %} aria-current="page"{% endif %}>
+                        <span class="nav-label-full">账号设置</span>
+                        <span class="nav-label-compact">设置</span>
+                    </a>
+                    <form method="post" action="{% url 'logout' %}" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link link-button" aria-label="退出登录">
+                            <span class="nav-label-full">退出登录</span>
+                            <span class="nav-label-compact">退出</span>
+                        </button>
+                    </form>
+                {% else %}
+                    <a class="nav-link{% if request.resolver_match.url_name == 'login' %} is-current{% endif %}" href="{% url 'login' %}"{% if request.resolver_match.url_name == 'login' %} aria-current="page"{% endif %}>登录</a>
+                {% endif %}
+            </nav>
+        </div>
+        <div class="reading-progress" aria-hidden="true">
+            <span class="reading-progress-bar" data-reading-progress></span>
+        </div>
+    </header>
+
+    <main class="site-main" id="main-content" tabindex="-1">
+        {% if messages %}
+            <div class="messages" role="status">
+                {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-title">{{ display_name|default:"晚风索引" }}</p>
+            <p>记录正在发生的想法</p>
+            <p class="footer-year">© {% now "Y" %}</p>
+        </div>
+    </footer>
+    <script src="{% static 'js/blog.js' %}" defer></script>
+</body>
+</html>

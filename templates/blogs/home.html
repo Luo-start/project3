@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ display_name }} · 个人博客{% endblock %}
+{% block meta_description %}{{ display_name }} 的个人博客，写作主题：{{ writing_topics }}。{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block preload %}
+    <link rel="preload" as="image" href="{% static 'images/hero-sunset-desktop.webp' %}" media="(min-width: 681px)">
+    <link rel="preload" as="image" href="{% static 'images/hero-sunset-mobile.webp' %}" media="(max-width: 680px)">
+{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <section class="intro" aria-labelledby="intro-title">
+        <div class="intro-bar">
+            <span class="section-label">个人写作档案</span>
+            <span class="intro-rule" aria-hidden="true"><span></span></span>
+            <span class="intro-count">{{ posts|length }} 篇在档</span>
+        </div>
+        <div class="intro-layout">
+            <div class="intro-primary">
+                <h1 id="intro-title" class="masthead-title">{{ display_name }}</h1>
+                <p class="intro-deck">把零散的想法写下来，也把正在学习的东西整理成可以回看的文字。</p>
+            </div>
+            <aside class="intro-aside" aria-label="写作主题">
+                <span class="aside-label">写作主题</span>
+                <p class="topics-text">{{ writing_topics }}</p>
+                {% if posts %}
+                    <p class="latest-note">最近更新 <time datetime="{{ posts.0.date_added|date:'c' }}">{{ posts.0.date_added|date:"Y.m.d" }}</time></p>
+                {% endif %}
+            </aside>
+        </div>
+    </section>
+
+    <section class="post-list" aria-labelledby="posts-title">
+        <header class="section-heading">
+            <h2 id="posts-title">文章存档</h2>
+            <span class="section-count">按时间倒序</span>
+        </header>
+        <div class="post-index">
+            {% for post in posts %}
+                <article class="post-row" style="view-transition-name: post-{{ post.pk }};">
+                    <div class="post-row-date">
+                        <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y年n月j日 H:i" }}</time>
+                        <span>作者：{{ post.author_display_name }}</span>
+                    </div>
+                    <div class="post-row-main">
+                        <h3 class="post-row-title"><a href="{% url 'blogs:post_detail' post.pk %}" data-post-link>{{ post.title }}</a></h3>
+                        <p class="post-excerpt">{{ post.text|truncatechars:110 }}</p>
+                    </div>
+                    <a class="read-more" href="{% url 'blogs:post_detail' post.pk %}" data-post-link aria-label="阅读全文：{{ post.title }}">
+                        <span>阅读全文</span>
+                        <span class="read-more-mark" aria-hidden="true"></span>
+                    </a>
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>这里还没有文章</h3>
+                    <p>第一篇文章正在路上。</p>
+                    {% if user.is_authenticated %}
+                        <a class="button-primary" href="{% url 'blogs:post_create' %}">
+                            <span>写第一篇文章</span>
+                            <span class="button-arrow" aria-hidden="true"></span>
+                        </a>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

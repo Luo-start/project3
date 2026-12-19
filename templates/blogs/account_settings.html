@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}账号设置 · 晚风索引{% endblock %}
+{% block body_class %}page-account{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <section class="editor-shell account-shell" aria-labelledby="account-title">
+        <div class="account-side">
+            <header class="editor-heading">
+                <span class="section-label">ACCOUNT</span>
+                <h1 id="account-title">账号设置</h1>
+                <p>修改登录用户名、作者昵称、资料或密码。密码留空时保持原密码不变。</p>
+            </header>
+            {% if profile %}
+                <aside class="account-age" aria-label="年龄信息">
+                    <span>当前年龄</span>
+                    <strong>{{ profile.age }} 岁</strong>
+                    <small>根据出生日期自动计算</small>
+                </aside>
+            {% endif %}
+            <p class="account-privacy">
+                <span class="privacy-mark" aria-hidden="true"></span>
+                <span>性别与出生日期属于账号私有设置，不会显示在公开页面或文章署名中。</span>
+            </p>
+        </div>
+
+        <form method="post" class="post-form account-form" id="account-settings-form" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <section class="form-section" aria-labelledby="account-profile-title">
+                <header class="form-section-heading">
+                    <span class="form-section-number" aria-hidden="true">01</span>
+                    <div>
+                        <h2 id="account-profile-title">账号资料</h2>
+                        <p>用户名用于登录，昵称会作为文章署名显示。</p>
+                    </div>
+                </header>
+                <div class="form-grid form-grid-profile">
+                    {% for field in form %}
+                        {% if field.name == "username" or field.name == "nickname" or field.name == "gender" or field.name == "birth_date" %}
+                            {% include "blogs/_form_field.html" with field=field %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="form-section password-section" aria-labelledby="account-password-title">
+                <header class="form-section-heading">
+                    <span class="form-section-number" aria-hidden="true">02</span>
+                    <div>
+                        <h2 id="account-password-title">修改密码</h2>
+                        <p>仅在需要更换密码时填写；全部留空不会修改当前密码。</p>
+                    </div>
+                </header>
+                <div class="form-grid password-grid">
+                    {% for field in form %}
+                        {% if field.name == "current_password" or field.name == "new_password1" or field.name == "new_password2" %}
+                            {% include "blogs/_form_field.html" with field=field %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </section>
+
+            <div class="form-actions">
+                <button type="submit" class="button-primary">
+                    <span>保存修改</span>
+                    <span class="button-arrow" aria-hidden="true"></span>
+                </button>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

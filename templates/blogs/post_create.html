@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}写文章 · 晚风索引{% endblock %}
+{% block body_class %}page-editor page-create{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <section class="editor-shell" aria-labelledby="editor-title">
+        <header class="editor-heading">
+            <span class="section-label">新建文章</span>
+            <h1 id="editor-title">写一篇新文章</h1>
+            <p>发布后，作者会记录为当前登录账号。</p>
+        </header>
+        <form method="post" class="post-form" id="post-create-form" novalidate>
+            {% csrf_token %}
+            {% include "blogs/_form_fields.html" %}
+            <div class="form-actions">
+                <button type="submit" class="button-primary">
+                    <span>发布文章</span>
+                    <span class="button-arrow" aria-hidden="true"></span>
+                </button>
+                <a class="button-quiet" href="{% url 'blogs:home' %}">取消</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

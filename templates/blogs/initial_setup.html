@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}首次初始化 · 晚风索引{% endblock %}
+{% block body_class %}page-setup{% endblock %}
+
+{% block content %}
+<div class="page-shell setup-page-shell">
+    <section class="setup-shell" aria-labelledby="setup-title">
+        <header class="setup-heading">
+            <div class="setup-kicker">
+                <span class="section-label">FIRST RUN</span>
+                <span class="setup-seq" aria-hidden="true">01 / 02</span>
+            </div>
+            <h1 id="setup-title">创建第一位管理员</h1>
+            <p>这是网站第一次启动。设置登录凭据和作者资料后，即可进入晚风索引。</p>
+            <ol class="setup-steps" aria-label="初始化步骤">
+                <li>
+                    <span class="setup-step-index" aria-hidden="true">01</span>
+                    <div>
+                        <strong>登录身份</strong>
+                        <span>设置用户名与登录密码</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="setup-step-index" aria-hidden="true">02</span>
+                    <div>
+                        <strong>作者资料</strong>
+                        <span>设置公开署名与私有账号资料</span>
+                    </div>
+                </li>
+            </ol>
+        </header>
+
+        <form method="post" class="post-form setup-form" id="initial-setup-form" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <section class="form-section setup-section" aria-labelledby="setup-credentials-title">
+                <header class="form-section-heading">
+                    <span class="form-section-number" aria-hidden="true">01</span>
+                    <div>
+                        <h2 id="setup-credentials-title">登录身份</h2>
+                        <p>这组凭据用于登录，请妥善保存。</p>
+                    </div>
+                </header>
+                <div class="form-grid form-grid-credentials">
+                    {% for field in form %}
+                        {% if field.name == "username" or field.name == "password1" or field.name == "password2" %}
+                            {% include "blogs/_form_field.html" with field=field %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="form-section setup-section" aria-labelledby="setup-profile-title">
+                <header class="form-section-heading">
+                    <span class="form-section-number" aria-hidden="true">02</span>
+                    <div>
+                        <h2 id="setup-profile-title">作者资料</h2>
+                        <p>昵称用于文章署名；性别与出生日期仅保存在账号私有设置中。</p>
+                    </div>
+                </header>
+                <div class="form-grid form-grid-profile">
+                    {% for field in form %}
+                        {% if field.name == "nickname" or field.name == "gender" or field.name == "birth_date" %}
+                            {% include "blogs/_form_field.html" with field=field %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </section>
+
+            <div class="form-actions setup-actions">
+                <button type="submit" class="button-primary">
+                    <span>完成初始化</span>
+                    <span class="button-arrow" aria-hidden="true"></span>
+                </button>
+                <p class="setup-submit-note">完成后会自动登录并进入首页。</p>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

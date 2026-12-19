@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}编辑《{{ post.title }}》 · 晚风索引{% endblock %}
+{% block body_class %}page-editor page-edit{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <section class="editor-shell" aria-labelledby="editor-title">
+        <header class="editor-heading">
+            <span class="section-label">修改文章</span>
+            <h1 id="editor-title">编辑文章</h1>
+            <p>保存后会更新当前文章，不会创建重复记录。</p>
+        </header>
+        <form method="post" class="post-form" id="post-edit-form" novalidate>
+            {% csrf_token %}
+            {% include "blogs/_form_fields.html" %}
+            <div class="form-actions">
+                <button type="submit" class="button-primary">
+                    <span>保存修改</span>
+                    <span class="button-arrow" aria-hidden="true"></span>
+                </button>
+                <a class="button-quiet" href="{% url 'blogs:post_detail' post.pk %}">取消</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

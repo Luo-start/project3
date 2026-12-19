@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Django local state
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+media/
+.env
+.env.*
+!.env.example
+
+# Tooling and scratch space
+.worktrees/
+.superpowers/
+*.log
+
+# Course prompt is not part of the submitted project
+/项目三- Web开发-个人博客作业要求.pptx
+
+# Final report is submitted separately and stays local
+/docs/report/

@@ -1,0 +1,33 @@
+<div class="field-row field-{{ field.name }}{% if field.errors %} has-error{% endif %}" data-field="{{ field.name }}">
+    <div class="field-heading">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {% if field.name == "title" %}
+            <span class="field-counter" data-counter-for="{{ field.id_for_label }}" aria-hidden="true"></span>
+        {% elif field.name == "text" %}
+            <span class="field-counter" data-counter-for="{{ field.id_for_label }}" data-count-unit="字" aria-hidden="true"></span>
+        {% endif %}
+    </div>
+    {% if field.name == "birth_date" %}
+        {% with iso_value=field.value|date:"Y-m-d" %}
+        <input type="date"
+            name="{{ field.html_name }}"
+            id="{{ field.id_for_label }}"
+            {% if iso_value %}value="{{ iso_value }}"{% elif field.value %}value="{{ field.value }}"{% endif %}
+            autocomplete="bday"
+            max="{{ field.field.widget.attrs.max }}"
+            {% if field.field.required %}required{% endif %}
+            {% if field.help_text or field.errors %}
+                aria-describedby="{% if field.help_text %}{{ field.id_for_label }}_helptext{% endif %}{% if field.help_text and field.errors %} {% endif %}{% if field.errors %}{{ field.id_for_label }}_error{% endif %}"
+            {% endif %}
+            {% if field.errors %}aria-invalid="true"{% endif %}>
+        {% endwith %}
+    {% else %}
+        {{ field }}
+    {% endif %}
+    {% if field.help_text %}
+        <p class="field-help" id="{{ field.id_for_label }}_helptext">{{ field.help_text }}</p>
+    {% endif %}
+    {% if field.errors %}
+        <div class="field-errors" id="{{ field.id_for_label }}_error" role="alert">{{ field.errors }}</div>
+    {% endif %}
+</div>

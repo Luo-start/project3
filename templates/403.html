@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}访问受限 · 晚风索引{% endblock %}
+{% block body_class %}page-status{% endblock %}
+
+{% block content %}
+<div class="page-shell">
+    <section class="status-shell" aria-labelledby="status-title">
+        <p class="status-code" aria-hidden="true">403</p>
+        <span class="section-label">访问受限</span>
+        <h1 id="status-title">当前账号不能编辑这篇文章</h1>
+        <p>{{ exception|default:"只有文章作者可以编辑这篇文章。" }}</p>
+        <a class="button-primary" href="{% url 'blogs:home' %}">
+            <span>返回首页</span>
+            <span class="button-arrow" aria-hidden="true"></span>
+        </a>
+    </section>
+</div>
+{% endblock %}
